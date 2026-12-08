@@ -26,12 +26,21 @@ from sklearn.preprocessing import StandardScaler
 
 RANDOM_SEED = 42
 
+def _to_binary_target(y_raw: np.ndarray) -> np.ndarray:
+    y_flat = np.asarray(y_raw).ravel()
+    unique_set = set(np.unique(y_flat).tolist())
+    if unique_set == {1, 2}:
+        return (y_flat == 2).astype(int)
+    if unique_set == {0, 1}:
+        return y_flat.astype(int)
+    sorted_vals = sorted(unique_set)
+    return (y_flat == sorted_vals[-1]).astype(int)
+
 def load_german_dataset(csv_path: Path):
     df = pd.read_csv(csv_path, sep=";")
     target_col = "Creditability"
     X = df.drop(columns=[target_col])
-    y_raw = df[target_col].to_numpy()
-    y = np.where(np.isin(np.unique(y_raw), [1, 2]) and set(np.unique(y_raw)) == {1, 2}, (y_raw == 2).astype(int), y_raw)
+    y = _to_binary_target(df[target_col].to_numpy())
 
     X_train, X_test, y_train, y_test = train_test_split(
         X,
@@ -146,7 +155,10 @@ def main() -> None:
     }
 
     out_path = Path(__file__).resolve().parent / "experiment_results.json"
-    out_path.write_text(json.dumps(output_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    out_path.write_text(
+        json.dumps(output_payload, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
     print(f"\nСохранено в {out_path.name}. Лучшая модель по ROC-AUC: {best_model['model_name']}")
 
 if __name__ == "__main__":
