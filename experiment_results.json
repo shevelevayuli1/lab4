@@ -1,0 +1,55 @@
+{
+  "random_seed": 42,
+  "test_size": 0.2,
+  "selected_model": "VotingClassifier (soft: HGB + RF + MLP)",
+  "selected_metrics": {
+    "model_name": "VotingClassifier (soft: HGB + RF + MLP)",
+    "roc_auc": 0.8383,
+    "accuracy": 0.8,
+    "precision": 0.8205,
+    "recall": 0.9143,
+    "f1": 0.8649
+  },
+  "all_experiments": [
+    {
+      "model_name": "RandomForestClassifier (n_estimators=200, max_depth=8)",
+      "roc_auc": 0.8377,
+      "accuracy": 0.795,
+      "precision": 0.7964,
+      "recall": 0.95,
+      "f1": 0.8664
+    },
+    {
+      "model_name": "ExtraTreesClassifier (n_estimators=200, max_depth=10)",
+      "roc_auc": 0.8258,
+      "accuracy": 0.775,
+      "precision": 0.7746,
+      "recall": 0.9571,
+      "f1": 0.8562
+    },
+    {
+      "model_name": "HistGradientBoostingClassifier (lr=0.05, max_leaf_nodes=15)",
+      "roc_auc": 0.8131,
+      "accuracy": 0.8,
+      "precision": 0.8333,
+      "recall": 0.8929,
+      "f1": 0.8621
+    },
+    {
+      "model_name": "MLPClassifier ((64, 32), alpha=1.0, early_stopping=True)",
+      "roc_auc": 0.8187,
+      "accuracy": 0.77,
+      "precision": 0.7975,
+      "recall": 0.9,
+      "f1": 0.8456
+    },
+    {
+      "model_name": "VotingClassifier (soft: HGB + RF + MLP)",
+      "roc_auc": 0.8383,
+      "accuracy": 0.8,
+      "precision": 0.8205,
+      "recall": 0.9143,
+      "f1": 0.8649
+    }
+  ]
+}
